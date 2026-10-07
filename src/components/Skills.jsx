@@ -1,0 +1,68 @@
+import React from 'react';
+import { Globe, Smartphone, Database } from 'lucide-react';
+import { skillsData } from '../data/portfolioData';
+
+export default function Skills() {
+  const icons = [Globe, Smartphone, Database];
+  const iconColors = ['text-indigo-400', 'text-cyan-400', 'text-emerald-400'];
+
+  return (
+    <section id="skills" className="py-24 px-6 max-w-7xl mx-auto relative z-10">
+      
+      {/* Header */}
+      <div className="text-center max-w-2xl mx-auto mb-16">
+        <span className="font-mono text-xs font-semibold uppercase tracking-wider text-cyan-400 bg-cyan-500/10 px-3 py-1 rounded-full border border-cyan-500/20">
+          Tech Stack
+        </span>
+        <h2 className="text-3xl sm:text-4xl font-extrabold text-white mt-4 tracking-tight">
+          Tools & Technologies I Master
+        </h2>
+        <p className="text-slate-400 mt-3 text-base">
+          Constantly leveling up with the latest modern frameworks to build robust digital products.
+        </p>
+      </div>
+
+      {/* Skills Grid */}
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+        {skillsData.map((cat, idx) => {
+          const Icon = icons[idx % icons.length];
+          const iconColor = iconColors[idx % iconColors.length];
+
+          return (
+            <div 
+              key={cat.title} 
+              className="rounded-3xl bg-[#0f141f]/70 border border-white/10 p-8 hover:border-indigo-500/40 transition-all duration-300 hover:-translate-y-1"
+            >
+              <div className="flex items-center justify-between mb-6">
+                <span className={`font-mono text-xs font-semibold px-2.5 py-1 rounded-md border ${cat.badgeBg}`}>
+                  {cat.badge}
+                </span>
+                <Icon size={22} className={iconColor} />
+              </div>
+
+              <h3 className="text-xl font-bold text-white mb-6">{cat.title}</h3>
+
+              <div className="flex flex-col gap-5">
+                {cat.skills.map((skill) => (
+                  <div key={skill.name}>
+                    <div className="flex justify-between text-xs font-medium text-slate-300 mb-2">
+                      <span>{skill.name}</span>
+                      <span className="font-mono text-slate-400">{skill.level}%</span>
+                    </div>
+                    <div className="w-full h-2 rounded-full bg-white/5 overflow-hidden">
+                      <div 
+                        className="h-full rounded-full bg-gradient-to-r from-indigo-500 to-cyan-400 transition-all duration-1000"
+                        style={{ width: `${skill.level}%` }}
+                      />
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          );
+        })}
+      </div>
+
+    </section>
+  );
+}
