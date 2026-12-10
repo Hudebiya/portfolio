@@ -14,15 +14,6 @@ export const personalInfo = {
   availableForHire: true,
   statusText: "Available for New Projects & Freelance",
   
-  heroImages: [
-    "/img 5.jpg", 
-    "/img 2.jpg",
-    "/img 1.jpg",
-    "/img 3.jpg",
-    "/img 4.jpg",
-  ],
-  
-
   heroCoreTech: [
     "React",
     "Next.js",
