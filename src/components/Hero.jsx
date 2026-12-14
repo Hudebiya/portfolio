@@ -2,7 +2,7 @@ import { lazy, Suspense, useState, useEffect } from 'react';
 import { ArrowRight, Mail, Check } from 'lucide-react';
 import { personalInfo } from '../data/portfolioData';
 
-const HeroOrb = lazy(() => import('./HeroOrb'));
+const HeroGlass = lazy(() => import('./HeroGlass'));
 
 export default function Hero() {
   const [copied, setCopied] = useState(false);
@@ -80,11 +80,11 @@ export default function Hero() {
           </div>
         </div>
 
-        {/* Right Column: Interactive 3D orb */}
+        {/* Right Column: Interactive 3D glass composition */}
         <div className="lg:col-span-5 flex justify-center items-center min-w-0 z-10">
           <div className="w-full max-w-[420px] h-[280px] sm:h-[340px] lg:h-[420px]">
             <Suspense fallback={<div className="h-full w-full" />}>
-              <HeroOrb />
+              <HeroGlass />
             </Suspense>
           </div>
         </div>
