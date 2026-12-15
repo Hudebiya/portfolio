@@ -1,1 +1,119 @@
 @import "tailwindcss";
+
+:root {
+  --bg-surface: #f8fafc;
+  --bg-surface-elevated: #ffffff;
+  --border-subtle: rgba(15, 23, 42, 0.14);
+  --text-main: #0f172a;
+  --text-muted: #64748b;
+  --primary: #6366f1;
+  --accent-cyan: #0891b2;
+  --accent-emerald: #059669;
+}
+
+.dark {
+  --bg-surface: #111827;
+  --bg-surface-elevated: #0b1220;
+  --border-subtle: rgba(148, 163, 184, 0.2);
+  --text-main: #f3f4f6;
+  --text-muted: #94a3b8;
+  --primary: #818cf8;
+  --accent-cyan: #22d3ee;
+  --accent-emerald: #34d399;
+}
+
+.hero-tilt-scene {
+  perspective: 900px;
+  transform-style: preserve-3d;
+}
+
+.hero-tilt-card {
+  transform-style: preserve-3d;
+  transition: transform 600ms cubic-bezier(0.2, 0.7, 0.3, 1);
+  box-shadow: 0 24px 70px color-mix(in srgb, var(--text-main) 15%, transparent);
+}
+
+.hero-tilt-badge {
+  position: absolute;
+  z-index: 2;
+  transform-style: preserve-3d;
+}
+
+.hero-tilt-badge-float {
+  display: block;
+  animation: hero-badge-float 5s ease-in-out infinite;
+}
+
+.hero-tilt-badge--react {
+  top: 8%;
+  left: 3%;
+  transform: translateZ(100px);
+}
+
+.hero-tilt-badge--node {
+  top: 12%;
+  right: 3%;
+  transform: translateZ(75px);
+}
+
+.hero-tilt-badge--next {
+  bottom: 12%;
+  left: 3%;
+  transform: translateZ(50px);
+}
+
+.hero-tilt-badge--javascript {
+  right: 3%;
+  bottom: 8%;
+  transform: translateZ(90px);
+}
+
+.hero-tilt-badge--node .hero-tilt-badge-float {
+  animation-delay: -1.2s;
+}
+
+.hero-tilt-badge--next .hero-tilt-badge-float {
+  animation-delay: -2.4s;
+}
+
+.hero-tilt-badge--javascript .hero-tilt-badge-float {
+  animation-delay: -3.6s;
+}
+
+@keyframes hero-badge-float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+@media (max-width: 767px) {
+  .hero-tilt-badge--react,
+  .hero-tilt-badge--next {
+    left: 1%;
+  }
+
+  .hero-tilt-badge--node,
+  .hero-tilt-badge--javascript {
+    right: 1%;
+  }
+}
+
+@media (hover: none), (pointer: coarse), (max-width: 767px) {
+  .hero-tilt-card {
+    transform: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-tilt-card {
+    transform: none !important;
+    transition: none;
+  }
+
+  .hero-tilt-badge-float {
+    animation: none;
+  }
+}
