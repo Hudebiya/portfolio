@@ -62,48 +62,48 @@ export default function Contact() {
 
   return (
     <section id="contact" className="py-24 px-6 max-w-7xl mx-auto relative z-10">
-      <div className="rounded-3xl bg-[#0f141f]/80 border border-white/10 p-8 sm:p-14 shadow-2xl relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-96 h-96 bg-indigo-500/10 rounded-full blur-[100px] pointer-events-none" />
+      <div className="rounded-3xl bg-[color-mix(in_srgb,var(--bg-surface)_80%,transparent)] border border-[var(--border-subtle)] p-8 sm:p-14 shadow-2xl relative overflow-hidden">
+        <div className="absolute top-0 right-0 w-96 h-96 bg-[color-mix(in_srgb,var(--primary)_10%,transparent)] rounded-full blur-[100px] pointer-events-none" />
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 relative z-10">
           <div className="lg:col-span-5 flex flex-col justify-between">
             <div>
-              <span className="font-mono text-xs font-semibold uppercase tracking-wider text-indigo-400 bg-indigo-500/10 px-3 py-1 rounded-full border border-indigo-500/20">
+              <span className="font-mono text-xs font-semibold uppercase tracking-wider text-[var(--primary)] bg-[color-mix(in_srgb,var(--primary)_10%,transparent)] px-3 py-1 rounded-full border border-[color-mix(in_srgb,var(--primary)_20%,transparent)]">
                 Let's Connect
               </span>
-              <h2 className="text-3xl sm:text-4xl font-extrabold text-white mt-4 tracking-tight leading-tight">
+              <h2 className="text-3xl sm:text-4xl font-extrabold text-[var(--text-main)] mt-4 tracking-tight leading-tight">
                 Have an ambitious Web or App idea?
               </h2>
-              <p className="text-slate-400 text-sm sm:text-base mt-4 leading-relaxed">
+              <p className="text-[var(--text-muted)] text-sm sm:text-base mt-4 leading-relaxed">
                 I am open to discussing new opportunities, full-time engineering roles, and custom freelance products. Let's make it real!
               </p>
 
               <div className="flex flex-col gap-5 mt-8">
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-indigo-400">
+                  <div className="w-10 h-10 rounded-xl bg-[var(--bg-glass)] border border-[var(--border-subtle)] flex items-center justify-center text-[var(--primary)]">
                     <Mail size={18} />
                   </div>
                   <div>
-                    <div className="text-[11px] font-mono text-slate-500 uppercase">Email</div>
-                    <a href={`mailto:${personalInfo.email}`} className="text-sm font-semibold text-slate-200 hover:text-indigo-400 transition-colors">
+                    <div className="text-[11px] font-mono text-[var(--text-dim)] uppercase">Email</div>
+                    <a href={`mailto:${personalInfo.email}`} className="text-sm font-semibold text-[var(--text-main)] hover:text-[var(--primary)] transition-colors">
                       {personalInfo.email}
                     </a>
                   </div>
                 </div>
 
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-cyan-400">
+                  <div className="w-10 h-10 rounded-xl bg-[var(--bg-glass)] border border-[var(--border-subtle)] flex items-center justify-center text-[var(--accent-cyan)]">
                     <MapPin size={18} />
                   </div>
                   <div>
-                    <div className="text-[11px] font-mono text-slate-500 uppercase">Location</div>
-                    <span className="text-sm font-semibold text-slate-200">{personalInfo.location}</span>
+                    <div className="text-[11px] font-mono text-[var(--text-dim)] uppercase">Location</div>
+                    <span className="text-sm font-semibold text-[var(--text-main)]">{personalInfo.location}</span>
                   </div>
                 </div>
               </div>
             </div>
 
-            <div className="flex items-center gap-3 pt-8 mt-8 border-t border-white/5">
+            <div className="flex items-center gap-3 pt-8 mt-8 border-t border-[var(--border-subtle)]">
               {socials.map((s, idx) => {
                 const Icon = s.icon;
                 return (
@@ -113,7 +113,7 @@ export default function Contact() {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={s.label}
-                    className="w-10 h-10 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-slate-400 hover:text-white hover:border-indigo-500/50 transition-all hover:-translate-y-1"
+                    className="w-10 h-10 rounded-xl bg-[var(--bg-glass)] border border-[var(--border-subtle)] flex items-center justify-center text-[var(--text-muted)] hover:text-[var(--text-main)] hover:border-[var(--border-hover)] transition-all hover:-translate-y-1"
                   >
                     <Icon size={18} />
                   </a>
@@ -125,35 +125,35 @@ export default function Contact() {
           <div className="lg:col-span-7">
             <form onSubmit={handleSubmit} className="flex flex-col gap-5" noValidate>
               <div>
-                <label className="block text-xs font-semibold text-slate-300 mb-2">Your Name</label>
+                <label className="block text-xs font-semibold text-[var(--text-muted)] mb-2">Your Name</label>
                 <input
                   type="text"
                   value={formData.name}
                   onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                   placeholder="Jane Doe"
-                  className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition-all"
+                  className="w-full px-4 py-3 rounded-xl bg-[var(--bg-glass)] border border-[var(--border-subtle)] text-[var(--text-main)] placeholder:text-[var(--text-dim)] text-sm focus:outline-none focus:border-[var(--primary)] focus:ring-1 focus:ring-[var(--primary)] transition-all"
                 />
-                {errors.name && <span className="text-[11px] text-rose-400 mt-1 block">{errors.name}</span>}
+                {errors.name && <span className="text-[11px] text-[var(--accent-danger)] mt-1 block">{errors.name}</span>}
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-300 mb-2">Your Email</label>
+                <label className="block text-xs font-semibold text-[var(--text-muted)] mb-2">Your Email</label>
                 <input
                   type="email"
                   value={formData.email}
                   onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                   placeholder="jane@example.com"
-                  className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition-all"
+                  className="w-full px-4 py-3 rounded-xl bg-[var(--bg-glass)] border border-[var(--border-subtle)] text-[var(--text-main)] placeholder:text-[var(--text-dim)] text-sm focus:outline-none focus:border-[var(--primary)] focus:ring-1 focus:ring-[var(--primary)] transition-all"
                 />
-                {errors.email && <span className="text-[11px] text-rose-400 mt-1 block">{errors.email}</span>}
+                {errors.email && <span className="text-[11px] text-[var(--accent-danger)] mt-1 block">{errors.email}</span>}
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-300 mb-2">Project Category</label>
+                <label className="block text-xs font-semibold text-[var(--text-muted)] mb-2">Project Category</label>
                 <select
                   value={formData.category}
                   onChange={(e) => setFormData({ ...formData, category: e.target.value })}
-                  className="w-full px-4 py-3 rounded-xl bg-[#141b29] border border-white/10 text-white text-sm focus:outline-none focus:border-indigo-500 transition-all"
+                  className="w-full px-4 py-3 rounded-xl bg-[var(--bg-surface-elevated)] border border-[var(--border-subtle)] text-[var(--text-main)] text-sm focus:outline-none focus:border-[var(--primary)] transition-all"
                 >
                   <option value="web">Full-Stack Web App</option>
                   <option value="app">Mobile App (iOS/Android)</option>
@@ -163,21 +163,21 @@ export default function Contact() {
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-300 mb-2">Project Overview</label>
+                <label className="block text-xs font-semibold text-[var(--text-muted)] mb-2">Project Overview</label>
                 <textarea
                   rows="4"
                   value={formData.message}
                   onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                   placeholder="Tell me a bit about your idea or project goals..."
-                  className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition-all resize-none"
+                  className="w-full px-4 py-3 rounded-xl bg-[var(--bg-glass)] border border-[var(--border-subtle)] text-[var(--text-main)] placeholder:text-[var(--text-dim)] text-sm focus:outline-none focus:border-[var(--primary)] focus:ring-1 focus:ring-[var(--primary)] transition-all resize-none"
                 />
-                {errors.message && <span className="text-[11px] text-rose-400 mt-1 block">{errors.message}</span>}
+                {errors.message && <span className="text-[11px] text-[var(--accent-danger)] mt-1 block">{errors.message}</span>}
               </div>
 
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full py-3.5 rounded-xl font-semibold text-sm text-white bg-indigo-600 hover:bg-indigo-500 shadow-xl shadow-indigo-600/30 transition-all flex items-center justify-center gap-2 disabled:opacity-50"
+                className="w-full py-3.5 rounded-xl font-semibold text-sm text-[var(--text-main)] bg-[var(--primary)] hover:bg-[color-mix(in_srgb,var(--primary)_85%,black)] shadow-xl shadow-[var(--primary-glow)] transition-all flex items-center justify-center gap-2 disabled:opacity-50"
               >
                 {loading ? (
                   <span>Sending Message...</span>
@@ -190,7 +190,7 @@ export default function Contact() {
               </button>
 
               {success && (
-                <div className="p-3.5 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-xs flex items-center gap-2">
+                <div className="p-3.5 rounded-xl bg-[color-mix(in_srgb,var(--accent-emerald)_10%,transparent)] border border-[color-mix(in_srgb,var(--accent-emerald)_30%,transparent)] text-[var(--accent-emerald)] text-xs flex items-center gap-2">
                   <CheckCircle2 size={16} />
                   <span>Thank you! Your message has been sent successfully.</span>
                 </div>

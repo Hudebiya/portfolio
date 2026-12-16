@@ -61,7 +61,7 @@ export const skillsData = [
   {
     title: "Web Development",
     badge: "Frontend & Web",
-    badgeBg: "bg-indigo-500/10 text-indigo-400 border-indigo-500/20",
+    badgeBg: "bg-[color-mix(in_srgb,var(--primary)_10%,transparent)] text-[var(--primary)] border-[color-mix(in_srgb,var(--primary)_20%,transparent)]",
     skills: [
       { name: "React / Next.js", level: 95 },
       { name: "TypeScript / JavaScript", level: 92 },
@@ -72,7 +72,7 @@ export const skillsData = [
   {
     title: "Mobile App Development",
     badge: "iOS & Android",
-    badgeBg: "bg-cyan-500/10 text-cyan-400 border-cyan-500/20",
+    badgeBg: "bg-[color-mix(in_srgb,var(--accent-cyan)_10%,transparent)] text-[var(--accent-cyan)] border-[color-mix(in_srgb,var(--accent-cyan)_20%,transparent)]",
     skills: [
       { name: "React Native / Expo", level: 92 },
       { name: "Flutter / Dart", level: 85 },
@@ -83,7 +83,7 @@ export const skillsData = [
   {
     title: "Backend & Cloud",
     badge: "Architecture",
-    badgeBg: "bg-emerald-500/10 text-emerald-400 border-emerald-500/20",
+    badgeBg: "bg-[color-mix(in_srgb,var(--accent-emerald)_10%,transparent)] text-[var(--accent-emerald)] border-[color-mix(in_srgb,var(--accent-emerald)_20%,transparent)]",
     skills: [
       { name: "Node.js / Express", level: 88 },
       { name: "Firebase / Supabase", level: 90 },

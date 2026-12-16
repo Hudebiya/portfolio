@@ -1,25 +1,50 @@
 @import "tailwindcss";
 
 :root {
-  --bg-surface: #f8fafc;
-  --bg-surface-elevated: #ffffff;
-  --border-subtle: rgba(15, 23, 42, 0.14);
+  --bg-base: #e5eaf3;
+  --bg-surface: #ffffff;
+  --bg-surface-elevated: #f1f5f9;
+  --bg-glass: rgba(79, 70, 229, 0.07);
+  --border-subtle: rgba(51, 65, 85, 0.28);
+  --border-hover: rgba(79, 70, 229, 0.55);
   --text-main: #0f172a;
-  --text-muted: #64748b;
-  --primary: #6366f1;
+  --text-muted: #475569;
+  --text-dim: #5b6b82;
+  --primary: #4f46e5;
+  --primary-glow: rgba(79, 70, 229, 0.35);
   --accent-cyan: #0891b2;
   --accent-emerald: #059669;
+  --accent-purple: #7c3aed;
+  --accent-danger: #e11d48;
+  --card-shadow: rgba(30, 41, 59, 0.2);
+  --glow-top-color: rgba(79, 70, 229, 0.28);
+  --glow-bottom-color: rgba(6, 182, 212, 0.2);
+  --code-bg: #eef2f9;
+  --mockup-body-bg: #ffffff;
 }
 
-.dark {
+:root.dark,
+:root[data-theme='dark'] {
+  --bg-base: #07090e;
   --bg-surface: #111827;
   --bg-surface-elevated: #0b1220;
+  --bg-glass: rgba(255, 255, 255, 0.05);
   --border-subtle: rgba(148, 163, 184, 0.2);
+  --border-hover: rgba(99, 102, 241, 0.4);
   --text-main: #f3f4f6;
   --text-muted: #94a3b8;
+  --text-dim: #64748b;
   --primary: #818cf8;
+  --primary-glow: rgba(79, 70, 229, 0.3);
   --accent-cyan: #22d3ee;
   --accent-emerald: #34d399;
+  --accent-purple: #c084fc;
+  --accent-danger: #fb7185;
+  --card-shadow: rgba(0, 0, 0, 0.4);
+  --glow-top-color: rgba(79, 70, 229, 0.15);
+  --glow-bottom-color: rgba(6, 182, 212, 0.1);
+  --code-bg: #0d121c;
+  --mockup-body-bg: #0a0e17;
 }
 
 .hero-tilt-scene {

@@ -8,6 +8,17 @@ export default function Background3D() {
     if (!canvas) return;
     const ctx = canvas.getContext('2d');
     let animationFrameId;
+    const readThemeColors = () => ({
+      primary: getComputedStyle(document.documentElement).getPropertyValue('--primary').trim(),
+    });
+    let themeColors = readThemeColors();
+    const themeObserver = new MutationObserver(() => {
+      themeColors = readThemeColors();
+    });
+    themeObserver.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ['class', 'data-theme'],
+    });
 
     let width = (canvas.width = window.innerWidth);
     let height = (canvas.height = window.innerHeight);
@@ -63,8 +74,10 @@ export default function Background3D() {
 
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.radius * p.z * 0.8, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(99, 102, 241, ${0.25 * p.z})`;
+        ctx.globalAlpha = 0.25 * p.z;
+        ctx.fillStyle = themeColors.primary;
         ctx.fill();
+        ctx.globalAlpha = 1;
 
         for (let j = i + 1; j < particles.length; j++) {
           const p2 = particles[j];
@@ -73,9 +86,11 @@ export default function Background3D() {
             ctx.beginPath();
             ctx.moveTo(p.x, p.y);
             ctx.lineTo(p2.x, p2.y);
-            ctx.strokeStyle = `rgba(99, 102, 241, ${0.12 * (1 - distance / 110)})`;
+            ctx.globalAlpha = 0.12 * (1 - distance / 110);
+            ctx.strokeStyle = themeColors.primary;
             ctx.lineWidth = 0.6;
             ctx.stroke();
+            ctx.globalAlpha = 1;
           }
         }
       }
@@ -89,13 +104,14 @@ export default function Background3D() {
       window.removeEventListener('resize', handleResize);
       window.removeEventListener('mousemove', handleMouseMove);
       cancelAnimationFrame(animationFrameId);
+      themeObserver.disconnect();
     };
   }, []);
 
   return (
     <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden">
-      <div className="absolute -top-40 -right-40 w-[550px] h-[550px] bg-indigo-600/15 rounded-full blur-[130px]" />
-      <div className="absolute top-1/2 -left-40 w-[450px] h-[450px] bg-cyan-500/10 rounded-full blur-[130px]" />
+      <div className="absolute -top-40 -right-40 w-[550px] h-[550px] rounded-full blur-[130px]" style={{ backgroundColor: 'var(--glow-top-color)' }} />
+      <div className="absolute top-1/2 -left-40 w-[450px] h-[450px] rounded-full blur-[130px]" style={{ backgroundColor: 'var(--glow-bottom-color)' }} />
       <canvas ref={canvasRef} className="absolute inset-0 w-full h-full opacity-70" />
     </div>
   );

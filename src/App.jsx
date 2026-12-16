@@ -18,10 +18,11 @@ export default function App() {
     } else {
       document.documentElement.classList.remove('dark');
     }
+    document.documentElement.dataset.theme = darkMode ? 'dark' : 'light';
   }, [darkMode]);
 
   return (
-    <div className="min-h-screen relative overflow-hidden bg-[#07090e] text-[#f3f4f6]">
+    <div className="min-h-screen relative overflow-hidden bg-[var(--bg-base)] text-[var(--text-main)]">
       <Background3D />
       <div className="relative z-10 flex flex-col min-h-screen">
         <Navbar darkMode={darkMode} setDarkMode={setDarkMode} />

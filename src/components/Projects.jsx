@@ -22,13 +22,13 @@ export default function Projects() {
       
       {/* Header */}
       <div className="text-center max-w-2xl mx-auto mb-12">
-        <span className="font-mono text-xs font-semibold uppercase tracking-wider text-indigo-400 bg-indigo-500/10 px-3 py-1 rounded-full border border-indigo-500/20">
+        <span className="font-mono text-xs font-semibold uppercase tracking-wider text-[var(--primary)] bg-[color-mix(in_srgb,var(--primary)_10%,transparent)] px-3 py-1 rounded-full border border-[color-mix(in_srgb,var(--primary)_20%,transparent)]">
           Portfolio
         </span>
-        <h2 className="text-3xl sm:text-4xl font-extrabold text-white mt-4 tracking-tight">
+        <h2 className="text-3xl sm:text-4xl font-extrabold text-[var(--text-main)] mt-4 tracking-tight">
           Featured Web & App Projects
         </h2>
-        <p className="text-slate-400 mt-3 text-base">
+        <p className="text-[var(--text-muted)] mt-3 text-base">
           A collection of digital products showcasing full-stack web and cross-platform mobile expertise.
         </p>
       </div>
@@ -45,8 +45,8 @@ export default function Projects() {
             onClick={() => setFilter(tab.key)}
             className={`px-5 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all duration-200 ${
               filter === tab.key
-                ? 'bg-indigo-600 text-white shadow-lg shadow-indigo-600/30'
-                : 'bg-white/5 border border-white/10 text-slate-400 hover:text-white hover:border-white/20'
+                ? 'bg-[var(--primary)] text-[var(--text-main)] shadow-lg shadow-[var(--primary-glow)]'
+                : 'bg-[var(--bg-glass)] border border-[var(--border-subtle)] text-[var(--text-muted)] hover:text-[var(--text-main)] hover:border-[var(--border-hover)]'
             }`}
           >
             {tab.label}
@@ -59,37 +59,37 @@ export default function Projects() {
         {filteredProjects.map((project) => (
           <div 
             key={project.id}
-            className="rounded-3xl bg-[#0f141f]/80 border border-white/10 overflow-hidden flex flex-col justify-between hover:border-indigo-500/40 transition-all duration-300 hover:-translate-y-1.5 group shadow-xl"
+            className="rounded-3xl bg-[color-mix(in_srgb,var(--bg-surface)_80%,transparent)] border border-[var(--border-subtle)] overflow-hidden flex flex-col justify-between hover:border-[var(--border-hover)] transition-all duration-300 hover:-translate-y-1.5 group shadow-xl"
           >
             {/* Visual Mockup Header */}
-            <div className="relative h-56 bg-gradient-to-br from-[#161d2c] via-[#0d121c] to-[#07090e] border-b border-white/5 flex items-center justify-center p-6 overflow-hidden">
-              <span className="absolute top-4 left-4 font-mono text-[10px] font-semibold text-slate-400 bg-white/5 border border-white/10 px-2.5 py-1 rounded-full backdrop-blur-md">
+            <div className="relative h-56 bg-gradient-to-br from-[var(--bg-surface-elevated)] via-[var(--code-bg)] to-[var(--bg-base)] border-b border-[var(--border-subtle)] flex items-center justify-center p-6 overflow-hidden">
+              <span className="absolute top-4 left-4 font-mono text-[10px] font-semibold text-[var(--text-muted)] bg-[var(--bg-glass)] border border-[var(--border-subtle)] px-2.5 py-1 rounded-full backdrop-blur-md">
                 {project.badgeText}
               </span>
 
               {project.category === 'web' ? (
-                <div className="w-4/5 h-36 rounded-xl bg-[#0a0e17] border border-white/10 p-3 shadow-2xl group-hover:scale-105 transition-transform">
-                  <div className="flex items-center gap-1.5 pb-2 mb-2 border-b border-white/5">
-                    <span className="w-2 h-2 rounded-full bg-rose-500" />
-                    <span className="w-2 h-2 rounded-full bg-amber-500" />
-                    <span className="w-2 h-2 rounded-full bg-emerald-500" />
-                    <span className="ml-2 font-mono text-[9px] text-slate-500">web-project.io</span>
+                <div className="w-4/5 h-36 rounded-xl bg-[var(--mockup-body-bg)] border border-[var(--border-subtle)] p-3 shadow-2xl group-hover:scale-105 transition-transform">
+                  <div className="flex items-center gap-1.5 pb-2 mb-2 border-b border-[var(--border-subtle)]">
+                    <span className="w-2 h-2 rounded-full bg-[var(--primary)]" />
+                    <span className="w-2 h-2 rounded-full bg-[var(--accent-cyan)]" />
+                    <span className="w-2 h-2 rounded-full bg-[var(--accent-emerald)]" />
+                    <span className="ml-2 font-mono text-[9px] text-[var(--text-dim)]">web-project.io</span>
                   </div>
                   <div className="space-y-2">
-                    <div className="h-6 rounded bg-indigo-500/20 border border-indigo-500/30 w-3/4" />
+                    <div className="h-6 rounded bg-[color-mix(in_srgb,var(--primary)_20%,transparent)] border border-[color-mix(in_srgb,var(--primary)_30%,transparent)] w-3/4" />
                     <div className="grid grid-cols-3 gap-2">
-                      <div className="h-10 rounded bg-white/5" />
-                      <div className="h-10 rounded bg-white/5" />
-                      <div className="h-10 rounded bg-white/5" />
+                      <div className="h-10 rounded bg-[var(--bg-glass)]" />
+                      <div className="h-10 rounded bg-[var(--bg-glass)]" />
+                      <div className="h-10 rounded bg-[var(--bg-glass)]" />
                     </div>
                   </div>
                 </div>
               ) : (
-                <div className="w-24 h-40 rounded-2xl bg-[#0a0e17] border-2 border-slate-700 p-2 shadow-2xl group-hover:scale-105 group-hover:rotate-2 transition-transform flex flex-col items-center">
-                  <div className="w-8 h-1.5 rounded-full bg-black mb-2" />
-                  <div className="w-8 h-8 rounded-full border-2 border-cyan-400 mb-2 animate-spin" />
-                  <div className="w-full h-2 rounded bg-slate-800 mb-1" />
-                  <div className="w-3/4 h-2 rounded bg-slate-800" />
+                <div className="w-24 h-40 rounded-2xl bg-[var(--mockup-body-bg)] border-2 border-[var(--border-subtle)] p-2 shadow-2xl group-hover:scale-105 group-hover:rotate-2 transition-transform flex flex-col items-center">
+                  <div className="w-8 h-1.5 rounded-full bg-[var(--bg-base)] mb-2" />
+                  <div className="w-8 h-8 rounded-full border-2 border-[var(--accent-cyan)] mb-2 animate-spin" />
+                  <div className="w-full h-2 rounded bg-[var(--bg-surface-elevated)] mb-1" />
+                  <div className="w-3/4 h-2 rounded bg-[var(--bg-surface-elevated)]" />
                 </div>
               )}
             </div>
@@ -99,22 +99,22 @@ export default function Projects() {
               <div>
                 <div className="flex flex-wrap gap-1.5 mb-3">
                   {project.tags.map((t) => (
-                    <span key={t} className="font-mono text-[11px] text-indigo-400 bg-indigo-500/10 px-2.5 py-0.5 rounded-md border border-indigo-500/20">
+                    <span key={t} className="font-mono text-[11px] text-[var(--primary)] bg-[color-mix(in_srgb,var(--primary)_10%,transparent)] px-2.5 py-0.5 rounded-md border border-[color-mix(in_srgb,var(--primary)_20%,transparent)]">
                       {t}
                     </span>
                   ))}
                 </div>
-                <h3 className="text-xl font-bold text-white mb-2">{project.title}</h3>
-                <p className="text-slate-400 text-sm leading-relaxed mb-6">{project.desc}</p>
+                <h3 className="text-xl font-bold text-[var(--text-main)] mb-2">{project.title}</h3>
+                <p className="text-[var(--text-muted)] text-sm leading-relaxed mb-6">{project.desc}</p>
               </div>
 
               {/* Action Buttons */}
-              <div className="flex items-center gap-3 pt-4 border-t border-white/5">
+              <div className="flex items-center gap-3 pt-4 border-t border-[var(--border-subtle)]">
                 <a 
                   href={project.liveUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold text-white bg-indigo-600 hover:bg-indigo-500 transition-colors"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold text-[var(--text-main)] bg-[var(--primary)] hover:bg-[color-mix(in_srgb,var(--primary)_85%,black)] transition-colors"
                 >
                   <ExternalLink size={14} />
                   <span>Live Demo</span>
@@ -124,7 +124,7 @@ export default function Projects() {
                   href={project.githubUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold text-slate-300 bg-white/5 border border-white/10 hover:border-white/20 hover:text-white transition-colors"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold text-[var(--text-muted)] bg-[var(--bg-glass)] border border-[var(--border-subtle)] hover:border-[var(--border-hover)] hover:text-[var(--text-main)] transition-colors"
                 >
                   <GithubIcon size={14} />
                   <span>Source Code</span>

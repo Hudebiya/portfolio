@@ -29,27 +29,27 @@ export default function Hero() {
         {/* Left Column: Headline */}
         <div className="lg:col-span-7 flex flex-col items-start z-10">
           {personalInfo.availableForHire && (
-            <div className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-white/5 border border-white/10 text-xs font-semibold text-slate-300 mb-6 backdrop-blur-md">
-              <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse" />
+            <div className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-[var(--bg-glass)] border border-[var(--border-subtle)] text-xs font-semibold text-[var(--text-muted)] mb-6 backdrop-blur-md">
+              <span className="w-2.5 h-2.5 rounded-full bg-[var(--accent-emerald)] animate-pulse" />
               <span>{personalInfo.statusText}</span>
             </div>
           )}
 
-          <h1 className="text-4xl sm:text-6xl font-extrabold tracking-tight leading-[1.15] mb-6 text-white dark:text-white text-slate-900">
+          <h1 className="text-4xl sm:text-6xl font-extrabold tracking-tight leading-[1.15] mb-6 text-[var(--text-main)]">
             {personalInfo.tagline} <br />
-            <span className="bg-gradient-to-r from-indigo-500 via-cyan-400 to-purple-500 bg-clip-text text-transparent inline-block">
+            <span className="bg-gradient-to-r from-[var(--primary)] via-[var(--accent-cyan)] to-[var(--accent-purple)] bg-clip-text text-transparent inline-block">
               {personalInfo.titles[textIndex]}
             </span>
           </h1>
 
-          <p className="text-base sm:text-lg text-slate-400 max-w-xl leading-relaxed mb-8">
+          <p className="text-base sm:text-lg text-[var(--text-muted)] max-w-xl leading-relaxed mb-8">
             {personalInfo.bio}
           </p>
 
           <div className="flex flex-wrap items-center gap-4 mb-10 w-full sm:w-auto">
             <a 
               href="#projects"
-              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-500 shadow-xl shadow-indigo-600/30 transition-all hover:-translate-y-0.5"
+              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl text-sm font-semibold text-[var(--text-main)] bg-[var(--primary)] hover:bg-[color-mix(in_srgb,var(--primary)_85%,black)] shadow-xl shadow-[var(--primary-glow)] transition-all hover:-translate-y-0.5"
             >
               <span>Explore My Work</span>
               <ArrowRight size={18} />
@@ -57,20 +57,20 @@ export default function Hero() {
 
             <button 
               onClick={handleCopyEmail}
-              className="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl text-sm font-semibold text-slate-300 bg-white/5 border border-white/10 hover:border-indigo-500/50 hover:text-white transition-all"
+              className="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl text-sm font-semibold text-[var(--text-muted)] bg-[var(--bg-glass)] border border-[var(--border-subtle)] hover:border-[var(--border-hover)] hover:text-[var(--text-main)] transition-all"
             >
-              {copied ? <Check size={18} className="text-emerald-400" /> : <Mail size={18} />}
+              {copied ? <Check size={18} className="text-[var(--accent-emerald)]" /> : <Mail size={18} />}
               <span>{copied ? 'Email Copied!' : personalInfo.email}</span>
             </button>
           </div>
 
           <div className="flex flex-col gap-2.5">
-            <span className="font-mono text-xs uppercase tracking-wider text-slate-500">Core Technologies</span>
+            <span className="font-mono text-xs uppercase tracking-wider text-[var(--text-dim)]">Core Technologies</span>
             <div className="flex flex-wrap gap-2">
               {personalInfo.heroCoreTech.map((tech) => (
                 <span 
                   key={tech} 
-                  className="px-3 py-1 rounded-lg text-xs font-medium bg-white/5 border border-white/10 text-slate-300 hover:border-indigo-500/40 transition-colors"
+                  className="px-3 py-1 rounded-lg text-xs font-medium bg-[var(--bg-glass)] border border-[var(--border-subtle)] text-[var(--text-muted)] hover:border-[var(--border-hover)] transition-colors"
                 >
                   {tech}
                 </span>
