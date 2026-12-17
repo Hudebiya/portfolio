@@ -2,6 +2,8 @@ import React, { useState } from 'react';
 import { Mail, MapPin, Send, CheckCircle2 } from 'lucide-react';
 import { personalInfo, socialLinks } from '../data/portfolioData';
 
+const FORMSPREE_ENDPOINT = 'https://formspree.io/f/xpprlekd';
+
 // Custom clean SVG Social Icons
 const GithubIcon = ({ size = 18 }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -18,20 +20,16 @@ const LinkedinIcon = ({ size = 18 }) => (
   </svg>
 );
 
-const TwitterIcon = ({ size = 18 }) => (
-  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-    <path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z" />
-  </svg>
-);
-
 export default function Contact() {
   const [formData, setFormData] = useState({ name: '', email: '', category: 'web', message: '' });
   const [errors, setErrors] = useState({});
   const [loading, setLoading] = useState(false);
   const [success, setSuccess] = useState(false);
+  const [error, setError] = useState('');
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
+    const honeypot = e.currentTarget.elements.namedItem('_gotcha').value;
     const newErrors = {};
 
     if (!formData.name.trim()) newErrors.name = 'Please enter your name';
@@ -44,20 +42,44 @@ export default function Contact() {
     }
 
     setErrors({});
+    setSuccess(false);
+    setError('');
     setLoading(true);
 
-    setTimeout(() => {
-      setLoading(false);
+    try {
+      const response = await fetch(FORMSPREE_ENDPOINT, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Accept': 'application/json',
+        },
+        body: JSON.stringify({
+          name: formData.name,
+          email: formData.email,
+          project_category: formData.category,
+          project_overview: formData.message,
+          _gotcha: honeypot,
+        }),
+      });
+
+      if (!response.ok) {
+        setError('Something went wrong, please try again');
+        return;
+      }
+
       setSuccess(true);
       setFormData({ name: '', email: '', category: 'web', message: '' });
       setTimeout(() => setSuccess(false), 4000);
-    }, 1200);
+    } catch {
+      setError('Something went wrong, please try again');
+    } finally {
+      setLoading(false);
+    }
   };
 
   const socials = [
     { icon: GithubIcon, href: socialLinks.github, label: 'GitHub' },
     { icon: LinkedinIcon, href: socialLinks.linkedin, label: 'LinkedIn' },
-    { icon: TwitterIcon, href: socialLinks.twitter, label: 'Twitter' },
   ];
 
   return (
@@ -124,6 +146,7 @@ export default function Contact() {
 
           <div className="lg:col-span-7">
             <form onSubmit={handleSubmit} className="flex flex-col gap-5" noValidate>
+              <input type="text" name="_gotcha" className="hidden" tabIndex="-1" autoComplete="off" />
               <div>
                 <label className="block text-xs font-semibold text-[var(--text-muted)] mb-2">Your Name</label>
                 <input
@@ -180,7 +203,7 @@ export default function Contact() {
                 className="w-full py-3.5 rounded-xl font-semibold text-sm text-[var(--text-main)] bg-[var(--primary)] hover:bg-[color-mix(in_srgb,var(--primary)_85%,black)] shadow-xl shadow-[var(--primary-glow)] transition-all flex items-center justify-center gap-2 disabled:opacity-50"
               >
                 {loading ? (
-                  <span>Sending Message...</span>
+                  <span>Sending...</span>
                 ) : (
                   <>
                     <span>Send Message</span>
@@ -193,6 +216,11 @@ export default function Contact() {
                 <div className="p-3.5 rounded-xl bg-[color-mix(in_srgb,var(--accent-emerald)_10%,transparent)] border border-[color-mix(in_srgb,var(--accent-emerald)_30%,transparent)] text-[var(--accent-emerald)] text-xs flex items-center gap-2">
                   <CheckCircle2 size={16} />
                   <span>Thank you! Your message has been sent successfully.</span>
+                </div>
+              )}
+              {error && (
+                <div className="p-3.5 rounded-xl bg-[color-mix(in_srgb,var(--accent-danger)_10%,transparent)] border border-[color-mix(in_srgb,var(--accent-danger)_30%,transparent)] text-[var(--accent-danger)] text-xs">
+                  {error}
                 </div>
               )}
             </form>

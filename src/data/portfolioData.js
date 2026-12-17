@@ -172,5 +172,4 @@ export const projectsData = [
 export const socialLinks = {
   github: "https://github.com",
   linkedin: "https://linkedin.com",
-  twitter: "https://twitter.com",
 };

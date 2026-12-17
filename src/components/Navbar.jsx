@@ -32,7 +32,7 @@ export default function Navbar({ darkMode, setDarkMode }) {
         {/* Brand Logo */}
         <a href="#hero" className="flex items-center gap-1 font-mono text-xl font-bold tracking-tight">
           <span className="text-cyan-400">&lt;</span>
-          <span className="text-white dark:text-white text-slate-900">{personalInfo.logoTitle}</span>
+          <span className="text-[var(--text-main)]">{personalInfo.logoTitle}</span>
           <span className="text-indigo-500">/</span>
           <span className="text-cyan-400">&gt;</span>
         </a>
@@ -43,7 +43,7 @@ export default function Navbar({ darkMode, setDarkMode }) {
             <li key={link.name}>
               <a 
                 href={link.href}
-                className="text-sm font-medium text-slate-400 dark:text-slate-400 hover:text-white dark:hover:text-white transition-colors relative group py-1"
+                className="text-sm font-medium text-slate-400 dark:text-slate-400 hover:text-[var(--primary)] transition-colors relative group py-1"
               >
                 {link.name}
                 <span className="absolute bottom-0 left-0 w-0 h-[2px] bg-indigo-500 rounded-full transition-all duration-300 group-hover:w-full" />
@@ -57,7 +57,7 @@ export default function Navbar({ darkMode, setDarkMode }) {
           {/* Light / Dark Mode Toggle */}
           <button 
             onClick={() => setDarkMode(!darkMode)}
-            className="w-10 h-10 rounded-xl bg-white/5 dark:bg-white/5 bg-slate-200/70 border border-white/10 dark:border-white/10 border-slate-300 flex items-center justify-center text-slate-300 dark:text-slate-300 text-slate-700 hover:text-white hover:scale-105 transition-all"
+            className="w-10 h-10 rounded-xl bg-white/5 dark:bg-white/5 bg-slate-200/70 border border-white/10 dark:border-white/10 border-slate-300 flex items-center justify-center text-slate-300 dark:text-slate-300 text-slate-700 hover:text-[var(--text-main)] hover:scale-105 transition-all"
             aria-label="Toggle Theme"
             title="Toggle Light / Dark"
           >
@@ -92,7 +92,7 @@ export default function Navbar({ darkMode, setDarkMode }) {
               key={link.name}
               href={link.href}
               onClick={() => setMobileMenuOpen(false)}
-              className="text-base font-medium text-slate-300 hover:text-indigo-400 transition-colors py-2"
+              className="text-base font-medium text-slate-300 hover:text-[var(--primary)] transition-colors py-2"
             >
               {link.name}
             </a>
